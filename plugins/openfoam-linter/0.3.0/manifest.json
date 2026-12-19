@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "plugin_api": 1,
+  "id": "org.hpcclient.openfoamlint",
+  "name": "OpenFOAM Linter",
+  "version": "0.3.0",
+  "publisher": "HPC Client GUI community",
+  "license": "MIT",
+  "description": "Declarative OpenFOAM.com / ESI v2312 dictionary completeness checks.",
+  "requires_app": ">=1.5.8",
+  "capabilities": [
+    "lint-rules"
+  ],
+  "entrypoints": {
+    "lint_index": "data/lint-index.json"
+  },
+  "files": [
+    {
+      "path": "data/lint-index.json",
+      "sha256": "acc94dbe065e08b48e8b1ddb736d3a65e07ac3e92d8231b50f718a06b48242a5",
+      "size": 1729,
+      "role": "lint-index"
+    },
+    {
+      "path": "data/lint-rules.json",
+      "sha256": "fd886f934431dbe9dbcb0071b1d77e6fc25be1a89b8aedfcce96eb13bceb4fcd",
+      "size": 5075,
+      "role": "lint-rules"
+    },
+    {
+      "path": "README.md",
+      "sha256": "1ba52822025053e3dcd192d76f736e33c59d108dd5a980a5343409715ed63324",
+      "size": 210,
+      "role": "documentation"
+    }
+  ]
+}
