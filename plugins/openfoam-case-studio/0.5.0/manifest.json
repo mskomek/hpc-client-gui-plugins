@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "plugin_api": 1,
+  "id": "org.hpcclient.openfoamcasestudio",
+  "name": "OpenFOAM Case Studio",
+  "version": "0.5.0",
+  "publisher": "HPC Client GUI community",
+  "license": "MIT",
+  "description": "OpenFOAM v2312 job-template integration from the standalone Case Studio project.",
+  "requires_app": ">=1.5.8",
+  "capabilities": [
+    "application-tools",
+    "job-template"
+  ],
+  "entrypoints": {
+    "job_templates": [
+      "templates/index.json"
+    ]
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "76989cec4dd4bcc0bf57c92cd321f24bc5e1b81e8e2a0673dab889dd4bb78a95",
+      "size": 287,
+      "role": "documentation"
+    },
+    {
+      "path": "templates/index.json",
+      "sha256": "41213f4902d8fa8dcf2d23f81e4d732fb0612da791a6a56ee8f86a57e094dd56",
+      "size": 1382,
+      "role": "template-index"
+    },
+    {
+      "path": "templates/openfoam_v2312_slurm.tpl",
+      "sha256": "9390464cfbd2d7ec985ea7529588322e1746f46daf010d26c3c4c337add4f0fe",
+      "size": 814,
+      "role": "template-content"
+    }
+  ],
+  "ui_contributions": {
+    "plugins_menu": {
+      "label": "OpenFOAM Case Studio",
+      "labels": {
+        "tr": "OpenFOAM Case Studio"
+      },
+      "items": [
+        {
+          "kind": "action",
+          "id": "new-openfoam-job",
+          "label": "New OpenFOAM v2312 Job...",
+          "labels": {
+            "tr": "Yeni OpenFOAM v2312 İşi..."
+          },
+          "action": "editor.new_from_plugin_templates",
+          "when": {
+            "capability_available": "job-template"
+          },
+          "unavailable": "disable"
+        }
+      ]
+    }
+  }
+}

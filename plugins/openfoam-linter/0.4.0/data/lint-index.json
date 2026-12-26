@@ -1,0 +1,64 @@
+{
+  "schema_version": 1,
+  "tool": "openfoam-v2312-dictionary",
+  "name": "OpenFOAM v2312 dictionary checks",
+  "description": "Declarative dictionary completeness checks. The standalone app also provides structural and case-wide analysis.",
+  "file_patterns": [
+    "*dict",
+    "*.dict",
+    "*properties"
+  ],
+  "rule_files": [
+    {
+      "path": "data/lint-rules.json",
+      "sha256": "fd886f934431dbe9dbcb0071b1d77e6fc25be1a89b8aedfcce96eb13bceb4fcd"
+    }
+  ],
+  "rules": [
+    {
+      "id": "of-missing-application",
+      "severity": "warning",
+      "summary": "controlDict should declare an application solver."
+    },
+    {
+      "id": "of-missing-startfrom",
+      "severity": "warning",
+      "summary": "controlDict should declare a startFrom mode."
+    },
+    {
+      "id": "of-missing-endtime",
+      "severity": "warning",
+      "summary": "controlDict should declare endTime."
+    },
+    {
+      "id": "of-missing-deltat",
+      "severity": "warning",
+      "summary": "controlDict should declare deltaT."
+    },
+    {
+      "id": "of-missing-writecontrol",
+      "severity": "warning",
+      "summary": "controlDict should declare writeControl."
+    },
+    {
+      "id": "of-missing-writeinterval",
+      "severity": "warning",
+      "summary": "controlDict should declare writeInterval."
+    },
+    {
+      "id": "of-blockmesh-vertices",
+      "severity": "warning",
+      "summary": "blockMeshDict should declare vertices."
+    },
+    {
+      "id": "of-blockmesh-blocks",
+      "severity": "warning",
+      "summary": "blockMeshDict should declare blocks."
+    },
+    {
+      "id": "of-blockmesh-boundary",
+      "severity": "warning",
+      "summary": "blockMeshDict should declare boundary."
+    }
+  ]
+}

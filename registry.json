@@ -501,6 +501,79 @@
         "job-template"
       ],
       "license": "MIT"
+    },
+    {
+      "id": "org.hpcclient.ansyslint",
+      "name": "ANSYS Journal Studio",
+      "version": "0.3.0",
+      "plugin_api": 2,
+      "type": "linter-tool",
+      "description": "Unofficial offline ANSYS journal and script linting with a wx host panel.",
+      "publisher": "HPC Client GUI",
+      "requires_app": ">=1.5.0",
+      "manifest_path": "plugins/ansys-lint/0.3.0/manifest.json",
+      "manifest_sha256": "a8550b887f2e22fa543945c4246a96f56fa537eb7a96532361b7978ee0cc2ad4",
+      "official": true,
+      "capabilities": [
+        "linter-tool"
+      ],
+      "keywords": [
+        "ansys",
+        "fluent",
+        "mapdl",
+        "workbench",
+        "journal",
+        "wxpython"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "org.hpcclient.openfoamlint",
+      "name": "OpenFOAM Linter",
+      "version": "0.4.0",
+      "plugin_api": 1,
+      "type": "lint-rules",
+      "description": "Declarative OpenFOAM.com / ESI v2312 dictionary completeness checks.",
+      "publisher": "HPC Client GUI community",
+      "requires_app": ">=1.5.8",
+      "manifest_path": "plugins/openfoam-linter/0.4.0/manifest.json",
+      "manifest_sha256": "be4223416806d2ea92dce3d9e2a8a4495f74314745883f2a14a7f9e5da949dd6",
+      "official": false,
+      "capabilities": [
+        "lint-rules"
+      ],
+      "keywords": [
+        "openfoam",
+        "esi",
+        "v2312",
+        "dictionary",
+        "lint-rules"
+      ],
+      "license": "MIT"
+    },
+    {
+      "id": "org.hpcclient.openfoamcasestudio",
+      "name": "OpenFOAM Case Studio",
+      "version": "0.5.0",
+      "plugin_api": 1,
+      "type": "application-tools",
+      "description": "OpenFOAM v2312 job-template integration from the standalone Case Studio project.",
+      "publisher": "HPC Client GUI community",
+      "requires_app": ">=1.5.8",
+      "manifest_path": "plugins/openfoam-case-studio/0.5.0/manifest.json",
+      "manifest_sha256": "95214330e50b6a8c1e6fad390efaba835f2d4b8fc3c6c10446dde960618c4a6e",
+      "official": false,
+      "capabilities": [
+        "application-tools",
+        "job-template"
+      ],
+      "keywords": [
+        "openfoam",
+        "case-studio",
+        "v2312",
+        "job-template"
+      ],
+      "license": "MIT"
     }
   ]
 }
