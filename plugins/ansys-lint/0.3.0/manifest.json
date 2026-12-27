@@ -59,8 +59,8 @@
     },
     {
       "path": "engine/ansys_lint/data/mapdl_commands.json",
-      "sha256": "876e590995e7c2a87eeb90747c336799d87efabff2fa104377fef6eff492a5a3",
-      "size": 14103,
+      "sha256": "f87a88b3ac7aa793138c35b6ec42a3a8b9e6756c3d2580c15f1e8ecd7fb500ce",
+      "size": 16185,
       "role": "linter-data"
     },
     {
