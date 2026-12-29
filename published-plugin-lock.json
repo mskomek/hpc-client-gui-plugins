@@ -3,9 +3,24 @@
   "note": "Published plugin packages are immutable and publication is permanent. publication_index is the append-only roster of every version ever published; nothing is ever removed from it. published holds the frozen digests. Correct a compatibility mistake with registry compatibility_override; ship new content as a new plugin version. See docs/PUBLISHED_PLUGIN_IMMUTABILITY.md.",
   "baseline_recorded": "2026-09-15",
   "publication_index": [
+    "org.hpcclient.ansyslint@0.1.0",
+    "org.hpcclient.ansyslint@0.2.0",
+    "org.hpcclient.ansyslint@0.3.0",
+    "org.hpcclient.cineca.leonardo@1.0.0",
     "org.hpcclient.fluent@0.1.0",
     "org.hpcclient.fluent@0.2.0",
     "org.hpcclient.fluent@0.3.0",
+    "org.hpcclient.jsc.juwels@1.0.0",
+    "org.hpcclient.lumi@1.0.0",
+    "org.hpcclient.ncsa.delta@1.0.0",
+    "org.hpcclient.nersc.perlmutter@1.0.0",
+    "org.hpcclient.openfoamcasestudio@0.4.0",
+    "org.hpcclient.openfoamcasestudio@0.5.0",
+    "org.hpcclient.openfoamlint@0.3.0",
+    "org.hpcclient.openfoamlint@0.4.0",
+    "org.hpcclient.pawsey.setonix@1.0.0",
+    "org.hpcclient.tacc.frontera@1.0.0",
+    "org.hpcclient.tacc.stampede3@1.0.0",
     "org.hpcclient.truba@1.0.0",
     "org.hpcclient.truba@1.1.0",
     "org.hpcclient.truba@1.2.0",
@@ -14,6 +29,134 @@
     "org.hpcclient.truba@1.5.0"
   ],
   "published": {
+    "org.hpcclient.ansyslint@0.1.0": {
+      "manifest_sha256": "60efcfe8e3d46a25d6249472711ae924696c97f1e139b35e805e6271e4e7c1f1",
+      "files": {
+        "README.md": "3f5ba052ccab2e1fe5d0b9a727b236fc393966f99ffdc0dcf0999e60499f8bbb",
+        "docs/sources.md": "2b6bd72f5839c4334526aa6ceb34117a74b27a5d5ff8dfee4d46d4bbae2b9586",
+        "engine/ansys_lint/__init__.py": "50f418c22674cf30cf6c7de1494cb467f56468edec412c1668f7687606c2e68f",
+        "engine/ansys_lint/__main__.py": "152d2529787fa941e6942ee1e08b5cec972da225f20b0f1589a6cad771b49d35",
+        "engine/ansys_lint/api.py": "2ea6edcc577172b0c61764a15ffacbaa1074c33242afecb0210531b4d25c4ec2",
+        "engine/ansys_lint/cli.py": "d012765292f16ab38ec3a96aff400e26e43846d43fc88a67b9c81d7438494016",
+        "engine/ansys_lint/data/fluent_tui.json": "d653aa38061e61734fa18a3c50eea52715960d8572d941146a0719d7e680e9aa",
+        "engine/ansys_lint/data/fluent_versions.json": "8483032c1696f922360255b95005b741f13fc5ff7b3040a67cb246d1b4bed7a6",
+        "engine/ansys_lint/data/mapdl_commands.json": "876e590995e7c2a87eeb90747c336799d87efabff2fa104377fef6eff492a5a3",
+        "engine/ansys_lint/data/sources.json": "386f4a2839fc3517590b8023846a7c62f252fbfda53bb4eba3b2620309434d02",
+        "engine/ansys_lint/detection.py": "169114423cb894a72dacbb173f624eb5f38c0aba1ccc8f2e32f5a1a574cc0f9a",
+        "engine/ansys_lint/dialects/__init__.py": "7f41eeb3e6be355952634c5b44a070c47089ad56ea2d3c14a699b80d457555e7",
+        "engine/ansys_lint/dialects/aedt.py": "e3398cb5371a01b328acc2ce3ae1e9e183c6f6ee27672dceeeec57e87d337ece",
+        "engine/ansys_lint/dialects/aqwa.py": "716621fab3e8debd14206a6466f2be475b00bf2e6edaec3b9d210901a733c858",
+        "engine/ansys_lint/dialects/ccl.py": "528188046481e9f2ffd0374f019ee4c28249757a7b35fd50f76877ae0a195659",
+        "engine/ansys_lint/dialects/designmodeler.py": "9f5e0fa61c136e7ab84e8c9a82294282ba91e32b62aa9826b6d9a4bb5825d789",
+        "engine/ansys_lint/dialects/fluent.py": "3a52628233aa5df6f2268515658dbf42909f48b72cd3765b040b16dee22ff5d9",
+        "engine/ansys_lint/dialects/icem.py": "18c9e3ef3b59ca2b6dc3d4f2c7a5cae81e3e229679b9e5051600faff7c19ff79",
+        "engine/ansys_lint/dialects/mapdl.py": "e53122b784c083eea1a7c8dbf5a7b43d7fa56421b8382cd2cf240f3a98c468de",
+        "engine/ansys_lint/dialects/mechanical.py": "951eb32caef67f43a7fc0474b2febabb73d31da993b9fd70b02b82b55ee18bd8",
+        "engine/ansys_lint/dialects/motion.py": "af070dd65d32fb0db4fa68fdfe82c4d48acf29e292a088a8152d650d81b73474",
+        "engine/ansys_lint/dialects/spaceclaim.py": "b4f08cf0082b4a1b9056f29cfa716547132d0bfcf90a12b02f2e371e31e660f6",
+        "engine/ansys_lint/dialects/sysc.py": "63b4c4b90a5b48bbd799d6479549250957cbb4fee19ac9469f2a77c7a2aff714",
+        "engine/ansys_lint/dialects/workbench.py": "52cdcc4ef3cd998df92a6917ee672efe36b81952e066c277a9bad58874ccdb22",
+        "engine/ansys_lint/embedded.py": "6ba4181f2ac3caaa21735348b56d9d69530c30c182eddac1d30a2999191713a5",
+        "engine/ansys_lint/jscript.py": "251378b4f5d1fd5f1a3d3f91f9216cff62971f13a5e683cb46e908ed1e9ccfb7",
+        "engine/ansys_lint/model.py": "7809d55ca1274285e961325c95a9dd6f87dba434d7d0445c79adb82e43034f42",
+        "engine/ansys_lint/qt_page.py": "05bd176e98fbc200de1101ffcbd0a59438351d7dea5abab0b90520763deff188",
+        "engine/ansys_lint/rules_common.py": "087b7687e93433df0c52a6c1ced960e5d2dd6758c6c35831267c80dc72989ad3",
+        "engine/ansys_lint/sources.py": "7158fee507925b2c793c51d015482aab8fcdcca16651e55c7a6681caf10f1d50",
+        "engine/ansys_lint/textlines.py": "3c0aed40e64922836427995f7ce940ae8b22a307fd075ffa339221272d99f3e6"
+      }
+    },
+    "org.hpcclient.ansyslint@0.2.0": {
+      "manifest_sha256": "c92df91a80259199fed97811ff502534cf5da5c31c261350669af07f940ed388",
+      "files": {
+        "README.md": "574c6c64077bb59c64c90267e6bf587ded3f2c364c48bf442eea984338218480",
+        "engine/ansys_lint/__init__.py": "87944e2687a7bc4976112bc02868fe5c089fc66b1d5c31e0f874250f5aece35e",
+        "engine/ansys_lint/__main__.py": "152d2529787fa941e6942ee1e08b5cec972da225f20b0f1589a6cad771b49d35",
+        "engine/ansys_lint/api.py": "2ea6edcc577172b0c61764a15ffacbaa1074c33242afecb0210531b4d25c4ec2",
+        "engine/ansys_lint/cli.py": "d012765292f16ab38ec3a96aff400e26e43846d43fc88a67b9c81d7438494016",
+        "engine/ansys_lint/data/fluent_tui.json": "d653aa38061e61734fa18a3c50eea52715960d8572d941146a0719d7e680e9aa",
+        "engine/ansys_lint/data/fluent_versions.json": "8483032c1696f922360255b95005b741f13fc5ff7b3040a67cb246d1b4bed7a6",
+        "engine/ansys_lint/data/mapdl_commands.json": "876e590995e7c2a87eeb90747c336799d87efabff2fa104377fef6eff492a5a3",
+        "engine/ansys_lint/data/sources.json": "386f4a2839fc3517590b8023846a7c62f252fbfda53bb4eba3b2620309434d02",
+        "engine/ansys_lint/detection.py": "169114423cb894a72dacbb173f624eb5f38c0aba1ccc8f2e32f5a1a574cc0f9a",
+        "engine/ansys_lint/dialects/__init__.py": "7f41eeb3e6be355952634c5b44a070c47089ad56ea2d3c14a699b80d457555e7",
+        "engine/ansys_lint/dialects/aedt.py": "e3398cb5371a01b328acc2ce3ae1e9e183c6f6ee27672dceeeec57e87d337ece",
+        "engine/ansys_lint/dialects/aqwa.py": "716621fab3e8debd14206a6466f2be475b00bf2e6edaec3b9d210901a733c858",
+        "engine/ansys_lint/dialects/ccl.py": "528188046481e9f2ffd0374f019ee4c28249757a7b35fd50f76877ae0a195659",
+        "engine/ansys_lint/dialects/designmodeler.py": "9f5e0fa61c136e7ab84e8c9a82294282ba91e32b62aa9826b6d9a4bb5825d789",
+        "engine/ansys_lint/dialects/fluent.py": "f93f5ed39431c54bedb216100827b3dd37b1afe0c04132423e0bd70c8a8c0aa4",
+        "engine/ansys_lint/dialects/fluent_catalog.py": "5c0e741609cc7e3355b2a096b615128405d86558b53fab61fa143d44617aac8a",
+        "engine/ansys_lint/dialects/fluent_checks.py": "a399a37c7134c2d9f3f3896075511b1f860a2a4ec0c64024aa082c07b59499aa",
+        "engine/ansys_lint/dialects/fluent_parser.py": "3de77ce2fb23692bdca277e79397f634b999f2ab942863eec2f9e1188fea1d89",
+        "engine/ansys_lint/dialects/icem.py": "18c9e3ef3b59ca2b6dc3d4f2c7a5cae81e3e229679b9e5051600faff7c19ff79",
+        "engine/ansys_lint/dialects/mapdl.py": "e53122b784c083eea1a7c8dbf5a7b43d7fa56421b8382cd2cf240f3a98c468de",
+        "engine/ansys_lint/dialects/mechanical.py": "951eb32caef67f43a7fc0474b2febabb73d31da993b9fd70b02b82b55ee18bd8",
+        "engine/ansys_lint/dialects/motion.py": "af070dd65d32fb0db4fa68fdfe82c4d48acf29e292a088a8152d650d81b73474",
+        "engine/ansys_lint/dialects/spaceclaim.py": "b4f08cf0082b4a1b9056f29cfa716547132d0bfcf90a12b02f2e371e31e660f6",
+        "engine/ansys_lint/dialects/sysc.py": "63b4c4b90a5b48bbd799d6479549250957cbb4fee19ac9469f2a77c7a2aff714",
+        "engine/ansys_lint/dialects/workbench.py": "d71c737a6f2edf6dc71dd9d56c8e5e55482508e0e2e350c2ae0f14b6af1b84e3",
+        "engine/ansys_lint/dialects/workbench_lint.py": "e194440b01d3f7c81e9b76113e8826cb1dc8af442cae8f4ed25c4bd56874f06c",
+        "engine/ansys_lint/dialects/workbench_support.py": "abb385d3166df03c7e281c97fcd537849516f347e4454930eb33c5f4adfb0e8d",
+        "engine/ansys_lint/embedded.py": "6ba4181f2ac3caaa21735348b56d9d69530c30c182eddac1d30a2999191713a5",
+        "engine/ansys_lint/jscript.py": "251378b4f5d1fd5f1a3d3f91f9216cff62971f13a5e683cb46e908ed1e9ccfb7",
+        "engine/ansys_lint/model.py": "f79e9ac335395f135ac69b53ffb51bbd621784e56ebbb74e99e5d3bc71817a5d",
+        "engine/ansys_lint/rules_common.py": "087b7687e93433df0c52a6c1ced960e5d2dd6758c6c35831267c80dc72989ad3",
+        "engine/ansys_lint/sources.py": "7158fee507925b2c793c51d015482aab8fcdcca16651e55c7a6681caf10f1d50",
+        "engine/ansys_lint/textlines.py": "3c0aed40e64922836427995f7ce940ae8b22a307fd075ffa339221272d99f3e6",
+        "engine/ansys_lint/wx_page.py": "e5289e26fc89b9049f79b8df0f554180d323094e4de992a69f1f2f5c275b7084"
+      }
+    },
+    "org.hpcclient.ansyslint@0.3.0": {
+      "manifest_sha256": "c15ddf6439f7cae8266fa52ab7d7f86a956712d60f259c6a268e4f53b419b5e7",
+      "files": {
+        "CHANGELOG.md": "5930322decd462013c677c90996bc2dd8a4f00ecdf2c25d15edfdf8e408faada",
+        "README.md": "574c6c64077bb59c64c90267e6bf587ded3f2c364c48bf442eea984338218480",
+        "engine/ansys_lint/__init__.py": "bad109246f6fb6fbc7dde6996b2ad972632ba063ad4621ff320de476d95e3331",
+        "engine/ansys_lint/__main__.py": "152d2529787fa941e6942ee1e08b5cec972da225f20b0f1589a6cad771b49d35",
+        "engine/ansys_lint/api.py": "2ea6edcc577172b0c61764a15ffacbaa1074c33242afecb0210531b4d25c4ec2",
+        "engine/ansys_lint/cli.py": "4a28d3283044f42e04711cede026ade761334de497be8dad21999425921a9875",
+        "engine/ansys_lint/data/fluent_tui.json": "227e705afb8f669857809e7449a19f1d0de14fe37e3e5f63f76c9029634875be",
+        "engine/ansys_lint/data/fluent_versions.json": "2c24798fffaf34b6f008ac138e012694e8aaf290fe79a9f808e32fc0a400fe9a",
+        "engine/ansys_lint/data/mapdl_commands.json": "f87a88b3ac7aa793138c35b6ec42a3a8b9e6756c3d2580c15f1e8ecd7fb500ce",
+        "engine/ansys_lint/data/sources.json": "5775acf5121353d3a292e70cf26e1254681199efcf2c236f45fb9672db3c4c5c",
+        "engine/ansys_lint/detection.py": "711c62b8cb8dc531d92617002a542a8a61336be85a042e2db2d5cbeee170643c",
+        "engine/ansys_lint/dialects/__init__.py": "fe16fd2007df9e62920ab93105c2f84352eb4cc03e7c4039b1340c24fc0bb391",
+        "engine/ansys_lint/dialects/aedt.py": "e3398cb5371a01b328acc2ce3ae1e9e183c6f6ee27672dceeeec57e87d337ece",
+        "engine/ansys_lint/dialects/aqwa.py": "7848efbdb4bc3419f60652447d3549226ba947efd8f4cb1a65c8e62ec3158d41",
+        "engine/ansys_lint/dialects/ccl.py": "528188046481e9f2ffd0374f019ee4c28249757a7b35fd50f76877ae0a195659",
+        "engine/ansys_lint/dialects/designmodeler.py": "9f5e0fa61c136e7ab84e8c9a82294282ba91e32b62aa9826b6d9a4bb5825d789",
+        "engine/ansys_lint/dialects/fluent.py": "f93f5ed39431c54bedb216100827b3dd37b1afe0c04132423e0bd70c8a8c0aa4",
+        "engine/ansys_lint/dialects/fluent_availability.py": "68ae618102c406bf9182e15c88a860e805e50d74aac27d30dcaa28555f753640",
+        "engine/ansys_lint/dialects/fluent_catalog.py": "5c0e741609cc7e3355b2a096b615128405d86558b53fab61fa143d44617aac8a",
+        "engine/ansys_lint/dialects/fluent_checks.py": "a399a37c7134c2d9f3f3896075511b1f860a2a4ec0c64024aa082c07b59499aa",
+        "engine/ansys_lint/dialects/fluent_parser.py": "1218703c27961a96cc09f3b3fce5e382e299840aa149ed385da91a2510986401",
+        "engine/ansys_lint/dialects/icem.py": "b33a8fc425b74fcbecdc7de87c28437553a193bc7e06f05ddfad6a0bad6b0a31",
+        "engine/ansys_lint/dialects/mapdl.py": "a719306f31cae8de405ed33523a6f27afd6bc0e2b158dcd598b8e304373d278d",
+        "engine/ansys_lint/dialects/mapdl_support.py": "6f522e1b6d0cf1164cda05ccff13aa6e50e8f6b48c5d71604e85fb612164d9e5",
+        "engine/ansys_lint/dialects/mechanical.py": "951eb32caef67f43a7fc0474b2febabb73d31da993b9fd70b02b82b55ee18bd8",
+        "engine/ansys_lint/dialects/motion.py": "af070dd65d32fb0db4fa68fdfe82c4d48acf29e292a088a8152d650d81b73474",
+        "engine/ansys_lint/dialects/spaceclaim.py": "b4f08cf0082b4a1b9056f29cfa716547132d0bfcf90a12b02f2e371e31e660f6",
+        "engine/ansys_lint/dialects/sysc.py": "63b4c4b90a5b48bbd799d6479549250957cbb4fee19ac9469f2a77c7a2aff714",
+        "engine/ansys_lint/dialects/workbench.py": "d71c737a6f2edf6dc71dd9d56c8e5e55482508e0e2e350c2ae0f14b6af1b84e3",
+        "engine/ansys_lint/dialects/workbench_embedded.py": "641874ca9abcfeec52aff64b97646fb2c31caf641b5726d9f08ff0aba4e78486",
+        "engine/ansys_lint/dialects/workbench_lint.py": "65d9ef3517694af9b8a6bf80ebf8421916f5478ad41fc52cc18da7ddd9299938",
+        "engine/ansys_lint/dialects/workbench_support.py": "abb385d3166df03c7e281c97fcd537849516f347e4454930eb33c5f4adfb0e8d",
+        "engine/ansys_lint/embedded.py": "6ba4181f2ac3caaa21735348b56d9d69530c30c182eddac1d30a2999191713a5",
+        "engine/ansys_lint/jscript.py": "251378b4f5d1fd5f1a3d3f91f9216cff62971f13a5e683cb46e908ed1e9ccfb7",
+        "engine/ansys_lint/model.py": "e868a4d129c92b4019820d7a6e1a479aac0525571e914a9575bbc00f08943c68",
+        "engine/ansys_lint/rules_common.py": "087b7687e93433df0c52a6c1ced960e5d2dd6758c6c35831267c80dc72989ad3",
+        "engine/ansys_lint/sources.py": "7158fee507925b2c793c51d015482aab8fcdcca16651e55c7a6681caf10f1d50",
+        "engine/ansys_lint/textlines.py": "3c0aed40e64922836427995f7ce940ae8b22a307fd075ffa339221272d99f3e6",
+        "engine/ansys_lint/wx_page.py": "d6599047ae811451a4c9b1949020f8de90960923d2b142b4ae61e934d805efc1"
+      }
+    },
+    "org.hpcclient.cineca.leonardo@1.0.0": {
+      "manifest_sha256": "007166884f98f127c809b76aa6d2e6d17e0f08edfe0a244ce7533c6dae63edd7",
+      "files": {
+        "README.md": "49b549c48be0fa3c89e0d5f0e87cb8bef72862a09c844ba814d0a852ac465cdb",
+        "cluster-profile.json": "000a521e4d05b89bac49843335ea48bc46f27ca2749d838631723376bd7f1a06",
+        "sources.md": "bc290d9ad4a6e474adccda855870382769e40020d6f0bfc8ebfaa3cc3a23f26c"
+      }
+    },
     "org.hpcclient.fluent@0.1.0": {
       "manifest_sha256": "fe7368a4eadc516c0b79a91c06411776cd4c2bce5d6f9915f5a399bd9469f513",
       "files": {
@@ -46,6 +189,94 @@
         "lint/versions/25.2.json": "1b868f8cdbffa5940d25bddfa638173abbd2312424ba8eb1451391e5c410de38",
         "templates/fluent_job.slurm.tpl": "7b607b4a59c8184cf26da9f803d90cf5da2f0833c9fb019efcd4d79979552bec",
         "templates/index.json": "919809fb03a55e1d3e4c0873d2fa1111ce2cac523efeccae0f194d79e39cd747"
+      }
+    },
+    "org.hpcclient.jsc.juwels@1.0.0": {
+      "manifest_sha256": "31ce0abcd4160f6b9c78b56853698aba81080ee39fea632ab03f61e5106033db",
+      "files": {
+        "README.md": "aaf40f31303067eb8f386abd321f6e883a625091583177b0c8113028636b76bf",
+        "cluster-profile.json": "544c33fd34c4cb012e228b72b1e701ac6e6d087ef6a2833857c5b7ec2b7a4a40",
+        "sources.md": "e7686cb159bddc3240408988a5f0a1edec9b562cd12b2efa75d00728980a809d"
+      }
+    },
+    "org.hpcclient.lumi@1.0.0": {
+      "manifest_sha256": "7a00f92b7e97fca5880b5f6ff86735d7c45059bbad9f710f58c00e702c1ff840",
+      "files": {
+        "README.md": "e8a72f315c76bdc044f9de08f18b75c6eabfb168e3310113c9b614927fc0f6e2",
+        "cluster-profile.json": "63d69b1fa89d8ec04e40977eb75d74a21b5c050015d81abea95c6bf21c4fe782",
+        "sources.md": "d9fbe5010479b9aaa3a274195672099ab18bb6509a8dc21cfbbe7dae1b763215"
+      }
+    },
+    "org.hpcclient.ncsa.delta@1.0.0": {
+      "manifest_sha256": "91df47c5db537ef9ef72a9965d22154e83dc692017cbd89dfbfac9390c7f5b58",
+      "files": {
+        "README.md": "02523beff41842317ad667bc5e07f25f8e7149de344354c25b61628e95762e10",
+        "cluster-profile.json": "5afa54b7e84c391e6bb3e6240ec11bb5044f2d7d5783cc35f74f09706078b09e",
+        "sources.md": "6201a981b5f8966ba345b8a7dda4b29d8671ccd2f2c23d25865ef315e1ea9d76"
+      }
+    },
+    "org.hpcclient.nersc.perlmutter@1.0.0": {
+      "manifest_sha256": "fe58e780ff0cca9c16a7c7be640c9152a2132dfb6c2fbc5d4e0e3ebdcb80ad3c",
+      "files": {
+        "README.md": "d492c5740b2000cc0359a9bfad4d81abe0171cc211ee661ca3be4e90de88db6c",
+        "cluster-profile.json": "f622881962eabbe906279aad97717aa9d8bc1818f7b1a577d2ce30eb7335c4d7",
+        "sources.md": "92155085e5edffde8b7e015d987e55356314a3f16954e4fee716a7d80abd14db"
+      }
+    },
+    "org.hpcclient.openfoamcasestudio@0.4.0": {
+      "manifest_sha256": "b550d1f074bd4dbed9f467305788884e0a32a27b76d21100c1d56c70528b6277",
+      "files": {
+        "README.md": "76989cec4dd4bcc0bf57c92cd321f24bc5e1b81e8e2a0673dab889dd4bb78a95",
+        "templates/index.json": "5e671f49d00e7ac258eb66101fa76daad029493315ee5aff1df2c877c9c5ae43",
+        "templates/openfoam_v2312_slurm.tpl": "6e10a41d6dab5c03fd94e83b9cba2d6ad3746b00974c3486e08a803073248795"
+      }
+    },
+    "org.hpcclient.openfoamcasestudio@0.5.0": {
+      "manifest_sha256": "95214330e50b6a8c1e6fad390efaba835f2d4b8fc3c6c10446dde960618c4a6e",
+      "files": {
+        "README.md": "76989cec4dd4bcc0bf57c92cd321f24bc5e1b81e8e2a0673dab889dd4bb78a95",
+        "templates/index.json": "41213f4902d8fa8dcf2d23f81e4d732fb0612da791a6a56ee8f86a57e094dd56",
+        "templates/openfoam_v2312_slurm.tpl": "9390464cfbd2d7ec985ea7529588322e1746f46daf010d26c3c4c337add4f0fe"
+      }
+    },
+    "org.hpcclient.openfoamlint@0.3.0": {
+      "manifest_sha256": "2d32e37f29568262e000624b6cf2aff70ba7bc94c5ff794597b953508d026a4c",
+      "files": {
+        "README.md": "1ba52822025053e3dcd192d76f736e33c59d108dd5a980a5343409715ed63324",
+        "data/lint-index.json": "acc94dbe065e08b48e8b1ddb736d3a65e07ac3e92d8231b50f718a06b48242a5",
+        "data/lint-rules.json": "fd886f934431dbe9dbcb0071b1d77e6fc25be1a89b8aedfcce96eb13bceb4fcd"
+      }
+    },
+    "org.hpcclient.openfoamlint@0.4.0": {
+      "manifest_sha256": "be4223416806d2ea92dce3d9e2a8a4495f74314745883f2a14a7f9e5da949dd6",
+      "files": {
+        "README.md": "1ba52822025053e3dcd192d76f736e33c59d108dd5a980a5343409715ed63324",
+        "data/lint-index.json": "acc94dbe065e08b48e8b1ddb736d3a65e07ac3e92d8231b50f718a06b48242a5",
+        "data/lint-rules.json": "fd886f934431dbe9dbcb0071b1d77e6fc25be1a89b8aedfcce96eb13bceb4fcd"
+      }
+    },
+    "org.hpcclient.pawsey.setonix@1.0.0": {
+      "manifest_sha256": "271c8bbf38bfa0099802a3c96b56b1b861175ab5e5a8f5d3bae25c22fff1cf83",
+      "files": {
+        "README.md": "f254b0a438a38b369dc35adc487bc1a6696a1d0ff4075954ca17d5c58444d719",
+        "cluster-profile.json": "50899e2bbb88d9ce8f4db9cdae15fb712e0ee103e4b7462a3067a6fb465b7999",
+        "sources.md": "416ac489f51308d3a8cf78b1270b2603ed3ee8bb9636de405f3d7a1b12132243"
+      }
+    },
+    "org.hpcclient.tacc.frontera@1.0.0": {
+      "manifest_sha256": "1c9692d53af265c5b29f06d5830a38e1374f957dd38b1d06ac6895529b95677f",
+      "files": {
+        "README.md": "48d9cb4d77a2e6c3b821ca81904aecb5baeb498db68535c0f92e8943031ed1ba",
+        "cluster-profile.json": "51d022724ba16014156c1f04f26b34c64cf935d410ad909c1ec6b398f14320af",
+        "sources.md": "e83ba515f2732631d79aadf9ac68341581bc5f2fe4bd44c9a9f68be179b945cf"
+      }
+    },
+    "org.hpcclient.tacc.stampede3@1.0.0": {
+      "manifest_sha256": "c71d41bf06d92665be1356f67068108da7f23fc2f9fa4b6f9cae29772d8771b2",
+      "files": {
+        "README.md": "e1404515b834ee41eec78dc85781416ddae362e745874a70cbf563ad031e790f",
+        "cluster-profile.json": "c0912a4852cec1dbd7832f70b40426c7c705570cb6b1eb5f1ec87561458ee1aa",
+        "sources.md": "8877769c91c305c2b8bd59d93001c2af11a7fdb862feaec3bb885d04c0dbed09"
       }
     },
     "org.hpcclient.truba@1.0.0": {
