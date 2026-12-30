@@ -22,6 +22,18 @@
       "sha256": "80d366559c7279c2a78f7da12ac12e5822d2feeb172d2d64c6513133bc5d4883",
       "size": 3510,
       "role": "cluster-profile"
+    },
+    {
+      "path": "README.md",
+      "sha256": "fa7214bcce43d87fcce9523b51bce6af4b03c2887541d7be43a04f935b2fd81b",
+      "size": 907,
+      "role": "documentation"
+    },
+    {
+      "path": "sources.md",
+      "sha256": "6e632164b8dc349f884c8e7175449add07614d96d400f3e0312c855508332804",
+      "size": 451,
+      "role": "documentation"
     }
   ]
 }

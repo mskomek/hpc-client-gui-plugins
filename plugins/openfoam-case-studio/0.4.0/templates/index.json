@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": "OpenFOAM.com v2312 generic Slurm draft",
+  "description": "Review-before-use Slurm job script for the OpenFOAM.com v2312 target. Site module commands are left commented for local configuration.",
+  "templates": [
+    {
+      "id": "openfoam-v2312-slurm-draft",
+      "name": "OpenFOAM.com v2312 generic Slurm draft",
+      "description": "Generic local job-script draft. Confirm the site-approved environment before use.",
+      "scheduler": "slurm",
+      "application": "openfoam-v2312",
+      "file_name": "openfoam_v2312.slurm",
+      "content_path": "templates/openfoam_v2312_slurm.tpl",
+      "sha256": "6e10a41d6dab5c03fd94e83b9cba2d6ad3746b00974c3486e08a803073248795",
+      "variables": [
+        {
+          "name": "nodes",
+          "type": "integer",
+          "required": true,
+          "default": 1,
+          "minimum": 1,
+          "maximum": 128
+        },
+        {
+          "name": "ntasks",
+          "type": "integer",
+          "required": true,
+          "default": 1,
+          "minimum": 1,
+          "maximum": 256
+        },
+        {
+          "name": "time_limit",
+          "type": "choice",
+          "required": true,
+          "default": "01:00:00",
+          "choices": [
+            "00:05:00",
+            "01:00:00",
+            "04:00:00",
+            "24:00:00"
+          ]
+        }
+      ]
+    }
+  ]
+}

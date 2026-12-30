@@ -1,0 +1,375 @@
+"""Analyze Workbench Python journals and remap embedded diagnostics."""
+from __future__ import annotations
+
+import ast
+
+from ..embedded import LiteralExtractor, LiteralSpanOffsetter, iter_sendcommand_calls, keyword_args, positional_strings
+from ..model import Confidence, CoordMapper, Diagnostic, LintOptions, Severity
+from ..rules_common import scan_path_literal
+from ..sources import resolve as source
+from .workbench_embedded import lint_python_snippet, mapped_mapdl
+from .workbench_support import (CONTAINER_DIALECTS, DRIVE_RE, LANGUAGE_DIALECTS,
+                                 PROJECT_PATH_RE, _container_from_call,
+                                 _normalize_wb_version, _receiver_name, sniff_embedded_dialect)
+
+def lint(
+    text: str,
+    options: LintOptions,
+    *,
+    file_path: str = "",
+) -> list[Diagnostic]:
+    diagnostics: list[Diagnostic] = []
+
+    # ---- Outer Python syntax -------------------------------------------------
+    try:
+        tree = ast.parse(text)
+    except SyntaxError as exc:
+        diagnostics.append(
+            Diagnostic(
+                code="WB_PYTHON_SYNTAX",
+                severity=Severity.ERROR,
+                message=f"Workbench journal has a Python syntax error: {exc.msg}",
+                line=exc.lineno or 1,
+                column=exc.offset or 1,
+                product="workbench",
+                dialect="workbench-python",
+                detected_version=options.target_version,
+                file_path=file_path,
+                explanation="The journal must parse as Python before deeper checks can run.",
+                suggested_fix="Fix the reported syntax error; embedded SendCommand analysis was skipped.",
+                confidence=Confidence.HIGH,
+                is_heuristic=False,
+            )
+        )
+        return diagnostics
+
+    extractor = LiteralExtractor(text)
+
+    def add_outer(
+        *,
+        code: str,
+        severity: Severity,
+        message: str,
+        line: int | None,
+        column: int | None = None,
+        explanation: str = "",
+        suggested_fix: str = "",
+        confidence: Confidence = Confidence.MEDIUM,
+        is_heuristic: bool = True,
+        source_id: str = "",
+    ) -> None:
+        diag = Diagnostic(
+            code=code,
+            severity=severity,
+            message=message,
+            line=line,
+            column=column,
+            product="workbench",
+            dialect="workbench-python",
+            detected_version=options.target_version,
+            file_path=file_path,
+            explanation=explanation,
+            suggested_fix=suggested_fix,
+            confidence=confidence,
+            is_heuristic=is_heuristic,
+        )
+        if source_id:
+            fields = source(source_id)
+            diag.source_id = fields["source_id"]
+            diag.source_url = fields["source_url"]
+            diag.source_title = fields["source_title"]
+        diagnostics.append(diag)
+
+    # ---- Container tracking ----------------------------------------------------
+    containers: dict[str, str] = {}
+    declared_version: str | None = None
+
+    class OuterVisitor(ast.NodeVisitor):
+        def visit_Assign(self, node: ast.Assign) -> None:
+            value = node.value
+            label: str | None = None
+            if isinstance(value, ast.Call):
+                name = getattr(value.func, "id", getattr(value.func, "attr", ""))
+                if str(name) in ("GetTemplate", "CreateSystem", "GetSystem"):
+                    label = _container_from_call(value)
+                elif str(name) == "GetContainer":
+                    # Inherit the container label from the receiver variable.
+                    base = _receiver_name(value)
+                    if base:
+                        label = containers.get(base)
+            elif isinstance(value, ast.Name):
+                # Variable-to-variable propagation (system = template).
+                label = containers.get(value.id)
+            if label:
+                for target in node.targets:
+                    if isinstance(target, ast.Name):
+                        containers[target.id] = label
+            self.generic_visit(node)
+
+        def visit_Call(self, node: ast.Call) -> None:
+            name = getattr(node.func, "id", getattr(node.func, "attr", ""))
+            if str(name) == "SetScriptVersion":
+                kwargs = keyword_args(node)
+                value = kwargs.get("Version")
+                if isinstance(value, ast.Constant) and isinstance(value.value, str):
+                    nonlocal declared_version
+                    declared_version = value.value
+            if str(name) == "Edit" and options.exec_mode.value != "interactive":
+                add_outer(
+                    code="WB_INTERACTIVE_EDIT",
+                    severity=Severity.WARNING,
+                    message="Edit() opens an interactive editor but this run is unattended.",
+                    line=node.lineno,
+                    column=node.col_offset + 1,
+                    explanation=(
+                        "runwb2 -B executes without user interaction; Edit() waits for "
+                        "a GUI that never appears or returns immediately without effect."
+                    ),
+                    suggested_fix="Remove Edit() calls from batch journals.",
+                    confidence=Confidence.MEDIUM,
+                    is_heuristic=True,
+                    source_id="ansys-wb-cmdline-25r2",
+                )
+            self.generic_visit(node)
+
+    OuterVisitor().visit(tree)
+
+    # ---- SendCommand extraction + nested linting -------------------------------
+    from . import ccl as ccl_module
+    from . import fluent as fluent_module
+    from . import mapdl as mapdl_module
+    from .. import jscript as jscript_module
+
+    def decide_dialect(language_arg: str | None, container: str | None, content: str) -> tuple[str, Confidence]:
+        if language_arg:
+            key = LANGUAGE_DIALECTS.get(language_arg.strip().lower())
+            if key:
+                return key, Confidence.HIGH
+        if container:
+            lowered = container.lower()
+            for marker, dialect_key in CONTAINER_DIALECTS:
+                if marker in lowered:
+                    return dialect_key, Confidence.MEDIUM
+        return sniff_embedded_dialect(content)
+
+    def ccl_product_for(container: str | None, content: str) -> str:
+        if container:
+            lowered = container.lower()
+            if "turbo" in lowered:
+                return "turbo-grid"
+            if "cfd-post" in lowered or "cfdpost" in lowered or "post" in lowered:
+                return "cfd-post"
+            if "cfx" in lowered:
+                return "cfx"
+        if ">quit" in content or ">load" in content:
+            return "cfd-post"
+        return "cfx"
+
+    def lint_embedded(
+        dialect_key: str,
+        content: str,
+        mapper: CoordMapper,
+        call_line: int,
+        container: str | None = None,
+    ) -> list[Diagnostic]:
+        product_for = {
+            "fluent": "fluent",
+            "ccl": "cfx",
+            "mapdl": "mapdl",
+            "mechanical": "mechanical",
+            "dm-jscript": "designmodeler",
+            "aqwa-jscript": "aqwa",
+            "jscript-meshing": "meshing",
+            "jscript-explicit": "workbench",
+            "jscript-generic": "workbench",
+            "python-explicit": "workbench",
+            "generic-python": "workbench",
+            "spaceclaim": "spaceclaim",
+            "aedt": "aedt",
+        }.get(dialect_key, "workbench")
+
+        if dialect_key == "fluent":
+            return fluent_module.lint(
+                content,
+                options,
+                file_path=file_path,
+                version=options.target_version,
+                mapper=mapper,
+            )
+        if dialect_key == "mapdl":
+            return mapdl_module.lint(content, options, file_path=file_path) if mapper is None else \
+                mapped_mapdl(content, options, mapper, file_path)
+        if dialect_key == "ccl":
+            kind = "session" if ">" in content else "state"
+            return ccl_module.lint(
+                content,
+                options,
+                file_path=file_path,
+                product=ccl_product_for(container, content),
+                kind=kind,
+                mapper=mapper,
+            )
+        if dialect_key in (
+            "jscript-meshing",
+            "jscript-explicit",
+            "jscript-generic",
+            "dm-jscript",
+            "aqwa-jscript",
+        ):
+            diags, literals = jscript_module.lint_jscript(
+                content,
+                options,
+                file_path=file_path,
+                product=product_for,
+                dialect=dialect_key,
+                mapper=mapper,
+            )
+            # portability on extracted string literals
+            for value, inner_line, inner_col in literals:
+                for finding in scan_path_literal(
+                    value,
+                    target_os=options.target_os,
+                    line=inner_line,
+                    column=inner_col,
+                    label="string literal",
+                ):
+                    out_line, out_col = mapper.map_line_col(inner_line, inner_col)
+                    diags.append(
+                        Diagnostic(
+                            code=finding.code,
+                            severity=finding.severity,
+                            message=finding.message,
+                            line=out_line,
+                            column=out_col,
+                            product=product_for,
+                            dialect=dialect_key,
+                            detected_version=options.target_version,
+                            file_path=file_path,
+                            explanation=finding.explanation,
+                            suggested_fix=finding.suggested_fix,
+                            confidence=finding.confidence,
+                            is_heuristic=finding.is_heuristic,
+                        )
+                    )
+            return diags
+        if dialect_key in ("mechanical", "python-explicit", "generic-python", "spaceclaim", "aedt"):
+            return lint_python_snippet(content, options, file_path, product_for, mapper)
+        # Unknown: single honest diagnostic at the call site.
+        add_outer(
+            code="WB_EMBEDDED_LANGUAGE_UNKNOWN",
+            severity=Severity.WARNING,
+            message=f"Could not determine the embedded language of SendCommand at line {call_line}.",
+            line=call_line,
+            explanation=(
+                "Neither the Language argument, the target container nor command "
+                "signatures identified the payload. No nested validation was run."
+            ),
+            suggested_fix='Add Language="..." to the SendCommand call so the linter can check it.',
+            confidence=Confidence.LOW,
+            is_heuristic=True,
+        )
+        return []
+
+
+
+    for call in iter_sendcommand_calls(tree):
+        kwargs = keyword_args(call)
+        command_expr = kwargs.get("Command")
+        span: LiteralSpanOffsetter | None = None
+        if command_expr is not None:
+            span = extractor.from_expression(command_expr)
+        else:
+            strings = positional_strings(call)
+            if strings:
+                span = extractor.from_expression(strings[0])
+        if span is None or not span.span.value.strip():
+            continue
+
+        language_value: str | None = None
+        lang_expr = kwargs.get("Language")
+        if isinstance(lang_expr, ast.Constant) and isinstance(lang_expr.value, str):
+            language_value = lang_expr.value
+        container = None
+        receiver = _receiver_name(call)
+        if receiver:
+            container = containers.get(receiver)
+        call_line = call.lineno
+
+        def make_mapper(span: LiteralSpanOffsetter, call_line: int) -> CoordMapper:
+            def map_line_col(inner_line: int, inner_column: int) -> tuple[int, int]:
+                pos = span.outer(inner_line, inner_column)
+                if pos is None:
+                    return call_line, 1
+                return pos
+
+            return CoordMapper(map_line_col=map_line_col, note=f"(embedded SendCommand content, outer line {call_line})")
+
+        mapper = make_mapper(span, call_line)
+        dialect_key, _dialect_confidence = decide_dialect(language_value, container, span.span.value)
+        for diag in lint_embedded(dialect_key, span.span.value, mapper, call_line, container):
+            diagnostics.append(diag)
+
+    # ---- Whole-file portability on remaining literals ---------------------------
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str):
+            value = node.value
+            lowered = value.lower()
+            if PROJECT_PATH_RE in lowered or "\\%" in value or DRIVE_RE.match(value):
+                for finding in scan_path_literal(
+                    value,
+                    target_os=options.target_os,
+                    line=node.lineno or 1,
+                    column=node.col_offset + 1,
+                    label="literal",
+                ):
+                    add_outer(
+                        code=finding.code,
+                        severity=finding.severity,
+                        message=finding.message,
+                        line=node.lineno or 1,
+                        column=node.col_offset + 1,
+                        explanation=finding.explanation,
+                        suggested_fix=finding.suggested_fix,
+                        confidence=finding.confidence,
+                        is_heuristic=finding.is_heuristic,
+                    )
+
+    # ---- Version declaration ------------------------------------------------------
+    if declared_version:
+        normalized = _normalize_wb_version(declared_version)
+        supported = options.target_version
+        if normalized and supported and normalized != supported:
+            add_outer(
+                code="WB_VERSION_MISMATCH",
+                severity=Severity.INFO,
+                message=f"Journal declares version {declared_version} but the selected target is {supported}.",
+                line=None,
+                explanation=(
+                    "SetScriptVersion pins the Workbench release used for replay. "
+                    "The selected linter target differs, so version-specific rules "
+                    "may not match exactly."
+                ),
+                suggested_fix=f"Select {declared_version} as the linter target or update SetScriptVersion.",
+                confidence=Confidence.MEDIUM,
+                is_heuristic=False,
+            )
+
+    # ---- Launch pattern -----------------------------------------------------------------
+    launch = options.launch_command.lower()
+    if launch and "runwb2" in launch and options.exec_mode.value != "interactive":
+        if "-b" not in launch.split():
+            flags = launch.replace(";", " ").split()
+            if "runwb2" in flags and "-b" not in flags:
+                add_outer(
+                    code="WB_BATCH_FLAG_MISSING",
+                    severity=Severity.WARNING,
+                    message="Launch uses runwb2 without -B although the run is unattended.",
+                    line=None,
+                    explanation="Without -B, runwb2 opens the interactive Workbench GUI.",
+                    suggested_fix="Use 'runwb2 -B -R script.wbjn' for headless replay.",
+                    confidence=Confidence.MEDIUM,
+                    is_heuristic=False,
+                    source_id="ansys-wb-cmdline-25r2",
+                )
+
+    return diagnostics

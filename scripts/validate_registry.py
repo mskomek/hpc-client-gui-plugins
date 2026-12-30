@@ -13,18 +13,29 @@ Checks, in order:
    (``capabilities`` is authoritative for multi-capability plugins; the
    single legacy ``type`` field is kept for display compatibility);
 6. every declared file exists with the declared size and SHA-256;
-7. payloads are declarative data with no executable-looking files;
+7. payloads are declarative data (no executable-looking files), with one
+   Plugin API v2 exception: capability 'linter-tool' plugins may ship
+   Python engine files, every one of which must carry the
+   'linter-engine' role and is hash-pinned like any other payload;
 8. capability entrypoints are consistent with declared capabilities and
    their payloads validate against their role schemas;
 9. a cluster-profile payload may not declare a ``requires_app`` floor older
    than the first application release that implements its schema version
    (see ``scripts/schema_compatibility.py``);
 10. version directories contain no undeclared extra files (immutable,
-    fully-enumerated directories).
+    fully-enumerated directories);
+11. an optional registry-level ``compatibility_override`` only ever narrows
+    compatibility, and the schema floor check (9) is evaluated against the
+    resulting effective range (see ``scripts/schema_compatibility.py``);
+12. already published packages still match ``published-plugin-lock.json``:
+    manifest and declared payload bytes are immutable once published
+    (see ``scripts/published_lock.py``).
 
-Plugins are declarative-only: no Python modules, no executable
+Plugin API v1 stays declarative-only: no Python modules, no executable
 hooks, no binaries, no installation-time command execution, exact-file
-downloads only, strict response-size and total-size limits.
+downloads only, strict response-size and total-size limits. Plugin API
+v2 adds the hash-verified 'linter-tool' engine files; nothing executes
+at install time - engines load lazily and defensively at use time.
 
 Exit status is non-zero on any error.
 """
@@ -45,12 +56,27 @@ except ImportError:  # pragma: no cover
     print("Missing dependencies. Run: pip install jsonschema packaging", file=sys.stderr)
     raise SystemExit(2)
 
-from schema_compatibility import schema_floor_error  # noqa: E402
+from published_lock import immutability_errors  # noqa: E402
+from schema_compatibility import (  # noqa: E402
+    effective_requires_app,
+    override_error,
+    schema_floor_error,
+)
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SCHEMA_DIR = REPO_ROOT / "schema"
 
 ALLOWED_PAYLOAD_EXTENSIONS = {".json", ".md", ".txt", ".tpl"}
+
+# Plugin API v2 (capability 'linter-tool') may additionally ship verified
+# Python engine files. Every .py file MUST carry the 'linter-engine' role,
+# and that role is only valid under plugin_api 2.
+V2_EXTRA_PAYLOAD_EXTENSIONS = {".py"}
+LINTER_ENGINE_ROLE = "linter-engine"
+LINTER_DATA_ROLE = "linter-data"
+TRUSTED_TOOL_ID = "org.hpcclient.ansyslint"
+TRUSTED_TOOL_PUBLISHER = "HPC Client GUI"
+TRUSTED_TOOL_ENTRYPOINT = "engine/ansys_lint/__init__.py"
 
 SCHEMA_FOR_ROLE = {
     "cluster-profile": "cluster-profile.schema.json",
@@ -67,6 +93,7 @@ CAPABILITY_ENTRYPOINT_KEYS = {
     "lint-rules": ("lint_index",),
     "job-template": ("template_index", "job_templates"),
     "application-tools": ("template_index", "job_templates"),
+    "linter-tool": ("linter_engine",),
 }
 
 ENTRYPOINT_ROLES = {
@@ -74,6 +101,7 @@ ENTRYPOINT_ROLES = {
     "lint_index": ("lint-index",),
     "template_index": ("template-index",),
     "job_templates": ("template-index",),
+    "linter_engine": ("linter-engine",),
 }
 
 
@@ -180,6 +208,7 @@ def validate_cluster_profile(profile: object) -> list[str]:
     errors: list[str] = []
     safe_id = re.compile(r"^[a-z][a-z0-9_-]{0,63}$")
     quota_placeholders = {"user", "subject", "path", "path_q"}
+    storage_placeholders = {"user", "user_first", "project", "account"}
     for section, label in ((profile.get("storage"), "storage"), (profile.get("quota_sources"), "quota_sources")):
         ids: set[str] = set()
         for index, item in enumerate(section or []):
@@ -195,6 +224,19 @@ def validate_cluster_profile(profile: object) -> list[str]:
                 errors.append(f"storage[{index}].kind is unsupported")
             if label == "storage" and item.get("access_context") not in {None, "login-node", "shared", "compute-node", "unknown"}:
                 errors.append(f"storage[{index}].access_context is unsupported")
+            if label == "storage":
+                path_template = item.get("path_template")
+                if isinstance(path_template, str):
+                    for placeholder in re.findall(r"\{([A-Za-z_][A-Za-z0-9_]*)\}", path_template):
+                        if placeholder not in storage_placeholders:
+                            errors.append(f"storage[{index}].path_template uses unknown placeholder {{{placeholder}}}")
+                resolver = item.get("resolver")
+                if isinstance(resolver, dict):
+                    resolver_type = resolver.get("type")
+                    if resolver_type == "template" and not isinstance(resolver.get("template"), str):
+                        errors.append(f"storage[{index}].resolver.template is required for template resolver")
+                    if resolver_type == "remote-environment" and "variable" not in resolver:
+                        errors.append(f"storage[{index}].resolver.variable is required for remote-environment resolver")
             if label == "quota_sources":
                 if item.get("scope") not in {None, "user", "group", "project", "unknown"}:
                     errors.append(f"quota_sources[{index}].scope is unsupported")
@@ -282,10 +324,23 @@ def validate_cluster_profile(profile: object) -> list[str]:
     return errors
 
 
-def validate_entrypoint_files(manifest: dict, manifest_dir: Path, label: str, errors: list[str]) -> None:
+def validate_entrypoint_files(
+    manifest: dict,
+    manifest_dir: Path,
+    label: str,
+    errors: list[str],
+    requires_app: str = "",
+) -> None:
     capabilities = set(manifest.get("capabilities", []))
     entrypoints = manifest.get("entrypoints", {})
     declared_files = {entry["path"]: entry for entry in manifest.get("files", [])}
+
+    if manifest.get("plugin_api") == 2 and (
+        manifest.get("id") != TRUSTED_TOOL_ID
+        or manifest.get("publisher") != TRUSTED_TOOL_PUBLISHER
+        or manifest.get("entrypoints", {}).get("linter_engine") != TRUSTED_TOOL_ENTRYPOINT
+    ):
+        errors.append(f"{label}: executable payload is not an approved trusted tool")
 
     # Every entrypoint key must be justified by a matching capability.
     allowed_keys = {
@@ -337,7 +392,7 @@ def validate_entrypoint_files(manifest: dict, manifest_dir: Path, label: str, er
                         payload_path,
                         entry_label,
                         errors,
-                        requires_app=str(manifest.get("requires_app") or ""),
+                        requires_app=requires_app or str(manifest.get("requires_app") or ""),
                     )
 
 
@@ -347,13 +402,29 @@ def collect_executable_payload_errors(
     errors: list[str],
     plugin_api: int = 1,
 ) -> None:
+    allowed = set(ALLOWED_PAYLOAD_EXTENSIONS)
+    if plugin_api == 2:
+        allowed |= V2_EXTRA_PAYLOAD_EXTENSIONS
     for entry in files:
         suffix = Path(entry["path"]).suffix.lower()
-        if suffix not in ALLOWED_PAYLOAD_EXTENSIONS:
+        role = entry.get("role")
+        if suffix not in allowed:
             errors.append(
                 f"{label}: payload '{entry['path']}' has executable-looking extension "
-                f"'{suffix or '<none>'}'; plugins allow only "
-                f"{sorted(ALLOWED_PAYLOAD_EXTENSIONS)}"
+                f"'{suffix or '<none>'}'; Plugin API {plugin_api} allows only "
+                f"{sorted(allowed)}"
+            )
+            continue
+        if plugin_api == 2 and suffix == ".py" and role != LINTER_ENGINE_ROLE:
+            errors.append(
+                f"{label}: payload '{entry['path']}' is Python but has role "
+                f"'{role}'; under Plugin API v2 every .py file must use the "
+                f"'{LINTER_ENGINE_ROLE}' role"
+            )
+        if role == LINTER_ENGINE_ROLE and (plugin_api != 2 or suffix != ".py"):
+            errors.append(
+                f"{label}: payload '{entry['path']}' uses role '{LINTER_ENGINE_ROLE}' "
+                f"which requires Plugin API v2 and a .py extension"
             )
 
 
@@ -369,6 +440,11 @@ def validate_plugin_entry(entry: dict, seen_ids: dict, errors: list[str], warnin
 
     check_semver(version, label, errors)
     check_requires_app(entry["requires_app"], label, errors)
+    problem = override_error(entry)
+    if problem:
+        errors.append(f"{label}: {problem}")
+    else:
+        check_requires_app(effective_requires_app(entry), label, errors)
 
     manifest_rel = entry["manifest_path"]
     errors_before = len(errors)
@@ -486,7 +562,9 @@ def validate_plugin_entry(entry: dict, seen_ids: dict, errors: list[str], warnin
     collect_executable_payload_errors(
         manifest.get("files", []), label, errors, int(manifest.get("plugin_api", 1))
     )
-    validate_entrypoint_files(manifest, manifest_dir, label, errors)
+    validate_entrypoint_files(
+        manifest, manifest_dir, label, errors, effective_requires_app(entry)
+    )
 
 
 def validate_repository(root: Path | None = None) -> tuple[list[str], list[str]]:
@@ -514,6 +592,8 @@ def validate_repository(root: Path | None = None) -> tuple[list[str], list[str]]
     seen_ids: dict[str, set] = {}
     for entry in registry.get("plugins", []):
         validate_plugin_entry(entry, seen_ids, errors, warnings)
+
+    errors.extend(immutability_errors(REPO_ROOT, registry))
 
     if root is not None:
         REPO_ROOT = original_root

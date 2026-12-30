@@ -1,6 +1,6 @@
 # hpc-client-gui-plugins
 
-> Official data-only plugin registry for HPC Client GUI: TRUBA and ANSYS Fluent integrations, cluster profiles, scheduler/application templates, and HPC lint rules.
+> Official plugin registry for HPC Client GUI: TRUBA and ANSYS Fluent integrations, cluster profiles, scheduler/application templates, HPC lint rules, and linter tools.
 
 This repository is the **official plugin registry** for
 [HPC Client GUI](https://github.com/mskomek/hpc-client-gui).
@@ -15,13 +15,15 @@ Project links: [Wiki](https://github.com/mskomek/hpc-client-gui-plugins/wiki) ·
 - `registry.json` — the machine-readable index of published plugins.
 - `schema/` — JSON Schemas for every plugin payload type (cluster profiles support v1/v2).
 - `plugins/` — plugin payload directories (`manifest.json` + data files).
-- `docs/` — Plugin API v1, registry protocol, security model, contributor guide.
+- `docs/` — Plugin API v1/v2, registry protocol, security model, contributor guide.
 - `scripts/` — developer validation/hash-refresh tooling (never shipped to clusters).
 
-Plugins are **declarative data only**: JSON metadata, cluster profiles, lint
-rules, templates, and Markdown documentation. No Python modules, binaries, or
-hooks are distributed through this registry, and installing a plugin never
-executes its content.
+Cluster provider plugins are **declarative data only**: JSON metadata, cluster
+profiles, lint rules, templates, and Markdown documentation. The separately
+reviewed ANSYS Lint package is an application-owned Trusted Tool; it is the
+only executable package and is loaded only after identity and hash checks.
+Unknown packages cannot obtain execution rights by declaring a capability.
+See [the trusted-tool model](docs/TRUSTED_TOOL_MODEL.md).
 
 Initial plugin categories:
 
@@ -29,6 +31,7 @@ Initial plugin categories:
 - `lint-rules` - HPC application linters such as ANSYS Fluent journal checks.
 - `job-template` - reusable job submission templates.
 - `application-tools` - application-specific helper definitions.
+- `linter-tool` - the application-owned ANSYS Trusted Tool.
 
 Installation happens from inside the HPC Client GUI Plugin Manager; no
 server-side installation is needed on HPC clusters.
@@ -39,6 +42,13 @@ server-side installation is needed on HPC clusters.
 | ----------------------------- | --------------------------------- | -------------- | ------------ |
 | TRUBA                         | Cluster profile                   | 1.5.0          | >=1.5.9      |
 | ANSYS Fluent Tools            | Journal lint + Slurm job template | 0.3.0          | >=1.5.8      |
+| ANSYS Script & Journal Linter | Linter tool (Plugin API v2)       | 0.1.0          | >=1.5.0      |
+
+The ANSYS Script & Journal Linter is an unofficial offline linter for Ansys
+journals and scripts across Fluent, MAPDL, Workbench (including nested
+`SendCommand` payloads), CCL products, ICEM replays, System Coupling and
+more. See its [documentation](docs/ANSYS_LINTER.md) for exact-vs-heuristic
+coverage details. It is not affiliated with or endorsed by ANSYS, Inc.
 
 HPC Client GUI is an independent community project. It is **not** an official
 TÜBİTAK ULAKBİM/TRUBA or ANSYS, Inc. product, and these plugins are not
@@ -54,6 +64,10 @@ through the dedicated issue form:
 ### Add a new HPC provider
 
 Start with the [cluster provider tutorial](docs/ADDING_CLUSTER_PROVIDER.md).
+Every cluster-profile package must include a structured `sources.md` with
+Access, Scheduler, Storage, Quota, Last verified, and Known limitations
+sections. Report changed hostnames, partitions, quota commands, retention
+policies, or authentication methods with official evidence.
 If you only want to request support and do not want to write the profile,
 use the [plugin request form](https://github.com/mskomek/hpc-client-gui-plugins/issues/new?template=plugin-request.yml).
 
@@ -138,6 +152,8 @@ explicit user action. Review plugin content before installing it. See
   [docs/CONTRIBUTOR_GUIDE.md](docs/CONTRIBUTOR_GUIDE.md),
   [docs/PLUGIN_API_V1.md](docs/PLUGIN_API_V1.md), and
   [docs/REGISTRY_PROTOCOL.md](docs/REGISTRY_PROTOCOL.md).
+- **Published plugin immutability:** [docs/PUBLISHED_PLUGIN_IMMUTABILITY.md](docs/PUBLISHED_PLUGIN_IMMUTABILITY.md)
+  — published packages are frozen; compatibility is corrected in the registry.
 - **Release notes:** [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md).
 - **Provider guide:** [docs/ADDING_CLUSTER_PROVIDER.md](docs/ADDING_CLUSTER_PROVIDER.md).
 - **TRUBA Wiki draft:** [docs/WIKI_TRUBA.md](docs/WIKI_TRUBA.md).

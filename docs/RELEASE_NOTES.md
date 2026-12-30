@@ -1,5 +1,23 @@
 # Release notes
 
+## Registry policy (2026-09-15)
+
+- Published plugin packages are now machine-enforced immutable. See
+  [PUBLISHED_PLUGIN_IMMUTABILITY.md](PUBLISHED_PLUGIN_IMMUTABILITY.md) and
+  `published-plugin-lock.json`.
+- Registry entries may carry a `compatibility_override` that narrows (never
+  widens) an already published `requires_app`. It affects discovery,
+  offerability, and resolution only; the application installer's
+  unsupported-schema rejection, payload validation, and hash integrity checks
+  remain the final authority.
+- The `consumer-contract` job is blocking again and is pinned to an immutable
+  schema-3/4 capable application commit.
+- TRUBA 1.5.0 gained the `README.md` and `sources.md` every other cluster
+  profile package ships. That completion is recorded as a one-time frozen
+  exception in the ledger: the version requires application `>=1.5.9`, which
+  has never been released, so no consumer can have installed the earlier
+  bytes.
+
 ## TRUBA 1.5.0
 
 - Requires HPC Client GUI `>=1.5.9`.

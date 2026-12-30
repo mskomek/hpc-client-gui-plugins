@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "tool": "openfoam-v2312-dictionary",
+  "rules": [
+    {
+      "id": "of-missing-application",
+      "severity": "warning",
+      "message": "controlDict should declare an application solver.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the application entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "application"
+      }
+    },
+    {
+      "id": "of-missing-startfrom",
+      "severity": "warning",
+      "message": "controlDict should declare a startFrom mode.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the startFrom entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "startFrom"
+      }
+    },
+    {
+      "id": "of-missing-endtime",
+      "severity": "warning",
+      "message": "controlDict should declare endTime.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the endTime entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "endTime"
+      }
+    },
+    {
+      "id": "of-missing-deltat",
+      "severity": "warning",
+      "message": "controlDict should declare deltaT.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the deltaT entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "deltaT"
+      }
+    },
+    {
+      "id": "of-missing-writecontrol",
+      "severity": "warning",
+      "message": "controlDict should declare writeControl.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the writeControl entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "writeControl"
+      }
+    },
+    {
+      "id": "of-missing-writeinterval",
+      "severity": "warning",
+      "message": "controlDict should declare writeInterval.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the writeInterval entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "writeInterval"
+      }
+    },
+    {
+      "id": "of-blockmesh-vertices",
+      "severity": "warning",
+      "message": "blockMeshDict should declare vertices.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the vertices entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "vertices"
+      }
+    },
+    {
+      "id": "of-blockmesh-blocks",
+      "severity": "warning",
+      "message": "blockMeshDict should declare blocks.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the blocks entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "blocks"
+      }
+    },
+    {
+      "id": "of-blockmesh-boundary",
+      "severity": "warning",
+      "message": "blockMeshDict should declare boundary.",
+      "category": "dictionary completeness",
+      "explanation": "Declarative host rule. The standalone linter performs additional structural and cross-file checks.",
+      "suggested_fix": "Add or review the boundary entry in the relevant OpenFOAM dictionary.",
+      "documentation_url": "https://doc.openfoam.com/2312/",
+      "match": {
+        "kind": "required-keyword",
+        "value": "boundary"
+      }
+    }
+  ]
+}
