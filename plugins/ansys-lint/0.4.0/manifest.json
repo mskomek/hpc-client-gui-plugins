@@ -1,0 +1,253 @@
+{
+  "schema_version": 1,
+  "plugin_api": 2,
+  "id": "org.hpcclient.ansyslint",
+  "name": "ANSYS Journal Studio",
+  "version": "0.4.0",
+  "publisher": "HPC Client GUI",
+  "license": "MIT",
+  "description": "Unofficial offline ANSYS journal and script linting with a wx host panel.",
+  "requires_app": ">=1.5.0",
+  "capabilities": [
+    "linter-tool"
+  ],
+  "entrypoints": {
+    "linter_engine": "engine/ansys_lint/__init__.py"
+  },
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "sha256": "fa0c63c229dbda60304b53981070e6129eebf6d55475c5bcf48d5d72d325d8d9",
+      "size": 1330,
+      "role": "documentation"
+    },
+    {
+      "path": "engine/ansys_lint/__init__.py",
+      "sha256": "518eb791f7b08be7dd66974af4111879a08db5980281318943883568d5de7778",
+      "size": 1757,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/__main__.py",
+      "sha256": "152d2529787fa941e6942ee1e08b5cec972da225f20b0f1589a6cad771b49d35",
+      "size": 164,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/api.py",
+      "sha256": "2ea6edcc577172b0c61764a15ffacbaa1074c33242afecb0210531b4d25c4ec2",
+      "size": 8092,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/cli.py",
+      "sha256": "a9e463842fa81c3e76a6c5657ece5703b4757292749dcd93441b7366b1400f89",
+      "size": 9661,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/data/fluent_tui.json",
+      "sha256": "227e705afb8f669857809e7449a19f1d0de14fe37e3e5f63f76c9029634875be",
+      "size": 19366,
+      "role": "linter-data"
+    },
+    {
+      "path": "engine/ansys_lint/data/fluent_versions.json",
+      "sha256": "7e1f1d6b25bac30235072538433ba63c1938381b49bda79d0cdcffada518391f",
+      "size": 1337,
+      "role": "linter-data"
+    },
+    {
+      "path": "engine/ansys_lint/data/mapdl_commands.json",
+      "sha256": "f87a88b3ac7aa793138c35b6ec42a3a8b9e6756c3d2580c15f1e8ecd7fb500ce",
+      "size": 16185,
+      "role": "linter-data"
+    },
+    {
+      "path": "engine/ansys_lint/data/sources.json",
+      "sha256": "79a529de9d8e9d581f12cc7ee8d314d9e59238500fdcd3654146cdf984b16aa7",
+      "size": 20723,
+      "role": "linter-data"
+    },
+    {
+      "path": "engine/ansys_lint/detection.py",
+      "sha256": "711c62b8cb8dc531d92617002a542a8a61336be85a042e2db2d5cbeee170643c",
+      "size": 13933,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/__init__.py",
+      "sha256": "0995066cfc8487cbb1451efa3f30ce5e933649b0495de3b703a0b8dfcc534ca9",
+      "size": 3638,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/aedt.py",
+      "sha256": "e3398cb5371a01b328acc2ce3ae1e9e183c6f6ee27672dceeeec57e87d337ece",
+      "size": 6987,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/aqwa.py",
+      "sha256": "9e1e1720c0973207a3748d2044168c40f4d4357ffdfc31aeb6c4e32b8a23e8d6",
+      "size": 2676,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/ccl.py",
+      "sha256": "528188046481e9f2ffd0374f019ee4c28249757a7b35fd50f76877ae0a195659",
+      "size": 14061,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/designmodeler.py",
+      "sha256": "9f5e0fa61c136e7ab84e8c9a82294282ba91e32b62aa9826b6d9a4bb5825d789",
+      "size": 5453,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/fluent.py",
+      "sha256": "f93f5ed39431c54bedb216100827b3dd37b1afe0c04132423e0bd70c8a8c0aa4",
+      "size": 855,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/fluent_availability.py",
+      "sha256": "ba5b149cc5c061ea01702d55554200e82a82d80a80632ceb17dbd97cc791048c",
+      "size": 2471,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/fluent_catalog.py",
+      "sha256": "5c0e741609cc7e3355b2a096b615128405d86558b53fab61fa143d44617aac8a",
+      "size": 4872,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/fluent_checks.py",
+      "sha256": "a399a37c7134c2d9f3f3896075511b1f860a2a4ec0c64024aa082c07b59499aa",
+      "size": 2190,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/fluent_parser.py",
+      "sha256": "1218703c27961a96cc09f3b3fce5e382e299840aa149ed385da91a2510986401",
+      "size": 18007,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/icem.py",
+      "sha256": "53284b2a1ce20d3b4ff29f76c73d65a32b6f4740a8804b3f9919ca9473a8cc3e",
+      "size": 14354,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/mapdl.py",
+      "sha256": "a719306f31cae8de405ed33523a6f27afd6bc0e2b158dcd598b8e304373d278d",
+      "size": 14079,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/mapdl_support.py",
+      "sha256": "6f522e1b6d0cf1164cda05ccff13aa6e50e8f6b48c5d71604e85fb612164d9e5",
+      "size": 4405,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/mechanical.py",
+      "sha256": "951eb32caef67f43a7fc0474b2febabb73d31da993b9fd70b02b82b55ee18bd8",
+      "size": 8679,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/motion.py",
+      "sha256": "af070dd65d32fb0db4fa68fdfe82c4d48acf29e292a088a8152d650d81b73474",
+      "size": 5790,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/spaceclaim.py",
+      "sha256": "b4f08cf0082b4a1b9056f29cfa716547132d0bfcf90a12b02f2e371e31e660f6",
+      "size": 6515,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/sysc.py",
+      "sha256": "63b4c4b90a5b48bbd799d6479549250957cbb4fee19ac9469f2a77c7a2aff714",
+      "size": 12164,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/workbench.py",
+      "sha256": "d71c737a6f2edf6dc71dd9d56c8e5e55482508e0e2e350c2ae0f14b6af1b84e3",
+      "size": 563,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/workbench_embedded.py",
+      "sha256": "641874ca9abcfeec52aff64b97646fb2c31caf641b5726d9f08ff0aba4e78486",
+      "size": 4696,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/workbench_lint.py",
+      "sha256": "65d9ef3517694af9b8a6bf80ebf8421916f5478ad41fc52cc18da7ddd9299938",
+      "size": 15764,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/dialects/workbench_support.py",
+      "sha256": "abb385d3166df03c7e281c97fcd537849516f347e4454930eb33c5f4adfb0e8d",
+      "size": 5729,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/embedded.py",
+      "sha256": "6ba4181f2ac3caaa21735348b56d9d69530c30c182eddac1d30a2999191713a5",
+      "size": 8589,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/jscript.py",
+      "sha256": "251378b4f5d1fd5f1a3d3f91f9216cff62971f13a5e683cb46e908ed1e9ccfb7",
+      "size": 10069,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/model.py",
+      "sha256": "131784db6174648b56223d40a05816448392dc1c5994808cd0856e6cb17d953a",
+      "size": 6295,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/rules_common.py",
+      "sha256": "087b7687e93433df0c52a6c1ced960e5d2dd6758c6c35831267c80dc72989ad3",
+      "size": 8910,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/sources.py",
+      "sha256": "7158fee507925b2c793c51d015482aab8fcdcca16651e55c7a6681caf10f1d50",
+      "size": 2240,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/textlines.py",
+      "sha256": "3c0aed40e64922836427995f7ce940ae8b22a307fd075ffa339221272d99f3e6",
+      "size": 2123,
+      "role": "linter-engine"
+    },
+    {
+      "path": "engine/ansys_lint/wx_page.py",
+      "sha256": "d6599047ae811451a4c9b1949020f8de90960923d2b142b4ae61e934d805efc1",
+      "size": 1839,
+      "role": "linter-engine"
+    },
+    {
+      "path": "README.md",
+      "sha256": "574c6c64077bb59c64c90267e6bf587ded3f2c364c48bf442eea984338218480",
+      "size": 423,
+      "role": "documentation"
+    }
+  ]
+}
