@@ -38,20 +38,22 @@ server-side installation is needed on HPC clusters.
 
 ## Available plugins
 
-| Plugin                        | Capabilities                      | Latest version | Requires app |
-| ----------------------------- | --------------------------------- | -------------- | ------------ |
-| TRUBA                         | Cluster profile                   | 1.5.0          | >=1.5.9      |
-| ANSYS Fluent Tools            | Journal lint + Slurm job template | 0.3.0          | >=1.5.8      |
-| ANSYS Script & Journal Linter | Linter tool (Plugin API v2)       | 0.1.0          | >=1.5.0      |
+| Plugin                        | Capabilities                                  | Latest version | Requires app | Standalone / Wiki |
+| ----------------------------- | --------------------------------------------- | -------------- | ------------ | ----------------- |
+| TRUBA                         | Cluster profile                               | 1.5.0          | >=1.5.9      | —                 |
+| ANSYS Fluent Tools            | Journal lint + Slurm job template             | 0.3.0          | >=1.5.8      | —                 |
+| ANSYS Script & Journal Linter | Linter tool (Plugin API v2, Trusted Tool)     | 0.4.0          | >=1.5.0      | [Repo](https://github.com/mskomek/ansys-journal-studio) · [Releases](https://github.com/mskomek/ansys-journal-studio/releases) · [Wiki](https://github.com/mskomek/ansys-journal-studio/wiki) |
+| OpenFOAM Case Studio          | Slurm job templates (ESI v2312–v2506 / F11–13)| 0.6.0          | >=1.5.8      | [Repo](https://github.com/mskomek/openfoam-case-studio) · [Releases](https://github.com/mskomek/openfoam-case-studio/releases) · [Wiki](https://github.com/mskomek/openfoam-case-studio/wiki) |
+| OpenFOAM Linter               | Case & dictionary lint rules                  | 0.5.0          | >=1.5.8      | [Repo](https://github.com/mskomek/openfoam-case-studio) · [Wiki](https://github.com/mskomek/openfoam-case-studio/wiki) |
 
-The ANSYS Script & Journal Linter is an unofficial offline linter for Ansys
-journals and scripts across Fluent, MAPDL, Workbench (including nested
-`SendCommand` payloads), CCL products, ICEM replays, System Coupling and
-more. See its [documentation](docs/ANSYS_LINTER.md) for exact-vs-heuristic
-coverage details. It is not affiliated with or endorsed by ANSYS, Inc.
+Additional community cluster profiles are also published in `registry.json` (including CSC, LRZ, NERSC, Pawsey, SURF, TACC, and VSC).
+
+The **ANSYS Script & Journal Linter (`org.hpcclient.ansyslint`)** is built from the open-source [ANSYS Journal Studio](https://github.com/mskomek/ansys-journal-studio) repository (7,211 categorized commands across 14 ANSYS products, smart search, and offline linting across Fluent, MAPDL, Workbench, CFD-Post, CCL, ICEM, System Coupling, and more). See its [documentation](docs/ANSYS_LINTER.md) for exact-vs-heuristic coverage details.
+
+The **OpenFOAM Case Studio** and **OpenFOAM Linter** declarative plugins are built from the open-source [OpenFOAM Case Studio](https://github.com/mskomek/openfoam-case-studio) repository (129/129 verified ESI & Foundation catalog, guided case setup, and offline case linting). Both tools can be used either via the HPC Client GUI Plugin Manager or as standalone desktop apps from their GitHub Releases.
 
 HPC Client GUI is an independent community project. It is **not** an official
-TÜBİTAK ULAKBİM/TRUBA or ANSYS, Inc. product, and these plugins are not
+TÜBİTAK ULAKBİM/TRUBA, ANSYS, Inc., or OpenFOAM product, and these plugins are not
 provided by those organizations.
 
 ## Request a plugin
